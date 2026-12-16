@@ -153,29 +153,37 @@
     </footer>
   </div>
 
-  <script>
-    // Otomatis mengecek endpoint /health jika URL sudah diisi
-    document.querySelectorAll('.status[data-health-url]').forEach(async (el) => {
+  <<script>
+    document.querySelectorAll('.status[data-health-url]').forEach((el) => {
       const url = el.getAttribute('data-health-url');
       if (!url) return;
 
       const dot = el.querySelector('.dot');
       const text = el.querySelector('.status-text');
-      text.textContent = 'Mengecek server...';
 
-      try {
-        const res = await fetch(url);
-        if (res.ok) {
-          dot.classList.add('online');
-          text.textContent = 'API Online';
-        } else {
-          dot.classList.add('sleeping');
-          text.textContent = 'Server Merespons (' + res.status + ')';
+      const checkHealth = async (attempt = 1) => {
+        text.textContent = attempt === 1 ? 'Mengecek server...' : 'Membangunkan server...';
+        try {
+          const res = await fetch(url);
+          if (res.ok) {
+            dot.classList.remove('sleeping');
+            dot.classList.add('online');
+            text.textContent = 'API Online';
+          } else {
+            dot.classList.add('sleeping');
+            text.textContent = 'Server Merespons (' + res.status + ')';
+          }
+        } catch {
+          if (attempt < 2) {
+            setTimeout(() => checkHealth(attempt + 1), 2500);
+          } else {
+            dot.classList.add('sleeping');
+            text.textContent = 'Free Tier (Sleep / Cold Start)';
+          }
         }
-      } catch {
-        dot.classList.add('sleeping');
-        text.textContent = 'Free Tier (Sleep / Cold Start)';
-      }
+      };
+
+      checkHealth();
     });
   </script>
 </body>
