@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -12,8 +12,20 @@
       --text: #f8fafc;
       --muted: #94a3b8;
       --accent: #38bdf8;
+      --btn-primary-text: #0f172a;
       --green: #22c55e;
       --yellow: #eab308;
+    }
+    [data-theme="light"] {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --btn-primary-text: #ffffff;
+      --green: #16a34a;
+      --yellow: #ca8a04;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -22,12 +34,26 @@
       color: var(--text);
       line-height: 1.6;
       padding: 2rem 1.25rem;
+      transition: background-color 0.2s, color 0.2s;
     }
     .container { max-width: 820px; margin: 0 auto; }
-    
+
     /* Header */
     header { margin-bottom: 3rem; padding-bottom: 2rem; border-bottom: 1px solid var(--border); }
+    .header-top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
     .role { color: var(--accent); font-weight: 600; font-size: 0.95rem; letter-spacing: 0.05em; text-transform: uppercase; }
+    .theme-toggle {
+      cursor: pointer;
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: border-color 0.2s, background-color 0.2s;
+    }
+    .theme-toggle:hover { border-color: var(--accent); }
     h1 { font-size: 2.25rem; margin: 0.4rem 0 0.75rem; }
     .bio { color: var(--muted); max-width: 650px; margin-bottom: 1.5rem; }
     .links { display: flex; flex-wrap: wrap; gap: 0.75rem; }
@@ -41,10 +67,10 @@
       border: 1px solid var(--border);
       color: var(--text);
       background: var(--surface);
-      transition: border-color 0.2s;
+      transition: border-color 0.2s, background-color 0.2s;
     }
     .btn:hover { border-color: var(--accent); }
-    .btn-primary { background: var(--accent); color: #0f172a; border-color: var(--accent); font-weight: 600; }
+    .btn-primary { background: var(--accent); color: var(--btn-primary-text); border-color: var(--accent); font-weight: 600; }
 
     /* Sections */
     section { margin-bottom: 3rem; }
@@ -59,6 +85,7 @@
       padding: 0.3rem 0.75rem;
       border-radius: 999px;
       font-size: 0.85rem;
+      transition: background-color 0.2s, border-color 0.2s;
     }
 
     /* Project Cards */
@@ -68,6 +95,7 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 1.5rem;
+      transition: background-color 0.2s, border-color 0.2s;
     }
     .card-header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 0.75rem; flex-wrap: wrap; }
     .card h3 { font-size: 1.15rem; }
@@ -86,17 +114,22 @@
 <body>
   <div class="container">
     <header>
-      <div class="role">Backend Software Engineer</div>
+      <div class="header-top">
+        <div class="role">Backend Software Engineer</div>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Ganti tema">
+          ☀️ Light Mode
+        </button>
+      </div>
       <h1>Halo, saya Dody.</h1>
       <p class="bio">
-        Lulusan S1 IT yang fokus membangun REST API yang rapi, aman, dan mudah dikelola. 
+        Lulusan S1 IT yang fokus membangun REST API yang rapi, aman, dan mudah dikelola.
         Halaman ini adalah pusat dokumentasi dan demo langsung dari proyek-proyek backend yang saya kerjakan.
       </p>
       <div class="links">
         <a href="mailto:dodynainggolan353@gmail.com" class="btn btn-primary">Hubungi via Email</a>
-        <a href="https://github.com/dodyNainggolan" target="_blank" class="btn">GitHub</a>
-        <a href="https://linkedin.com/in/dody-nainggolan" target="_blank" class="btn">LinkedIn</a>
-        <a href="./cv-dody.pdf" target="_blank" class="btn">Download CV (PDF)</a>
+        <a href="https://github.com/dodyNainggolan" target="_blank" rel="noopener noreferrer" class="btn">GitHub</a>
+        <a href="https://linkedin.com/in/dody-nainggolan" target="_blank" rel="noopener noreferrer" class="btn">LinkedIn</a>
+        <a href="./cv-dody.pdf" target="_blank" rel="noopener noreferrer" class="btn">Download CV (PDF)</a>
       </div>
     </header>
 
@@ -128,7 +161,7 @@
             </span>
           </div>
           <p>
-            Backend API untuk manajemen produk, autentikasi berbasis token, dan transaksi e-commerce. 
+            Backend API untuk manajemen produk, autentikasi berbasis token, dan transaksi e-commerce.
             Dilengkapi dokumentasi interaktif Swagger/OpenAPI dan validasi skema data.
           </p>
           <div class="tags">
@@ -138,13 +171,11 @@
           </div>
           <div class="card-footer">
             <div class="card-links">
-              <a href="https://github.com/dodyNainggolan/ecommerce-api" target="_blank">GitHub Repo &rarr;</a>
-              <a href="https://ecommerce-api-nine-sooty.vercel.app/docs" target="_blank">Live Swagger Docs &rarr;</a>
+              <a href="https://github.com/dodyNainggolan/ecommerce-api" target="_blank" rel="noopener noreferrer">GitHub Repo &rarr;</a>
+              <a href="https://ecommerce-api-nine-sooty.vercel.app/docs" target="_blank" rel="noopener noreferrer">Live Swagger Docs &rarr;</a>
             </div>
           </div>
         </article>
-
-        <!-- Template Proyek Berikutnya (tinggal duplikasi blok article di atas) -->
       </div>
     </section>
 
@@ -153,7 +184,26 @@
     </footer>
   </div>
 
-  <<script>
+  <script>
+    // Toggle Dark / Light Mode
+    const rootEl = document.documentElement;
+    const toggleBtn = document.getElementById('theme-toggle');
+
+    const applyTheme = (theme) => {
+      rootEl.setAttribute('data-theme', theme);
+      toggleBtn.textContent = theme === 'dark' ? '☀️ Light Mode' : '🌙 Dark Mode';
+      localStorage.setItem('theme', theme);
+    };
+
+    const savedTheme = localStorage.getItem('theme') || 'dark';
+    applyTheme(savedTheme);
+
+    toggleBtn.addEventListener('click', () => {
+      const nextTheme = rootEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      applyTheme(nextTheme);
+    });
+
+    // Otomatis mengecek endpoint /health dengan 1x auto-retry saat cold start
     document.querySelectorAll('.status[data-health-url]').forEach((el) => {
       const url = el.getAttribute('data-health-url');
       if (!url) return;
