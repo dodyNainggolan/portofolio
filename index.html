@@ -8,6 +8,7 @@
     :root {
       --bg: #0f172a;
       --surface: #1e293b;
+      --surface-alt: #0f172a;
       --border: #334155;
       --text: #f8fafc;
       --muted: #94a3b8;
@@ -15,10 +16,12 @@
       --btn-primary-text: #0f172a;
       --green: #22c55e;
       --yellow: #eab308;
+      --red: #ef4444;
     }
     [data-theme="light"] {
       --bg: #f8fafc;
       --surface: #ffffff;
+      --surface-alt: #f1f5f9;
       --border: #cbd5e1;
       --text: #0f172a;
       --muted: #475569;
@@ -26,6 +29,7 @@
       --btn-primary-text: #ffffff;
       --green: #16a34a;
       --yellow: #ca8a04;
+      --red: #dc2626;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -67,9 +71,11 @@
       border: 1px solid var(--border);
       color: var(--text);
       background: var(--surface);
-      transition: border-color 0.2s, background-color 0.2s;
+      cursor: pointer;
+      transition: border-color 0.2s, background-color 0.2s, opacity 0.2s;
     }
     .btn:hover { border-color: var(--accent); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn-primary { background: var(--accent); color: var(--btn-primary-text); border-color: var(--accent); font-weight: 600; }
 
     /* Sections */
@@ -77,19 +83,21 @@
     h2 { font-size: 1.25rem; margin-bottom: 1.25rem; color: var(--text); }
 
     /* Tech Stack */
+    .stack-group { margin-bottom: 1rem; }
+    .stack-label { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.4rem; }
     .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
     .tag {
       background: var(--surface);
       border: 1px solid var(--border);
       color: var(--muted);
-      padding: 0.3rem 0.75rem;
+      padding: 0.25rem 0.7rem;
       border-radius: 999px;
-      font-size: 0.85rem;
+      font-size: 0.8rem;
       transition: background-color 0.2s, border-color 0.2s;
     }
 
     /* Project Cards */
-    .grid { display: grid; gap: 1.25rem; }
+    .grid { display: grid; gap: 1.5rem; }
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -98,12 +106,115 @@
       transition: background-color 0.2s, border-color 0.2s;
     }
     .card-header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 0.75rem; flex-wrap: wrap; }
-    .card h3 { font-size: 1.15rem; }
-    .status { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.8rem; color: var(--muted); }
+    .card h3 { font-size: 1.2rem; }
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+      cursor: help;
+      border-bottom: 1px dashed var(--border);
+      padding-bottom: 1px;
+    }
     .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
     .dot.online { background: var(--green); box-shadow: 0 0 8px var(--green); }
     .dot.sleeping { background: var(--yellow); }
     .card p { color: var(--muted); font-size: 0.95rem; margin-bottom: 1rem; }
+
+    /* Alur 3 Langkah */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.75rem;
+      margin: 1rem 0 1.25rem;
+    }
+    .step {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.75rem;
+      font-size: 0.85rem;
+    }
+    .step-num {
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+    .step-desc { color: var(--text); font-weight: 500; }
+
+    /* Live Demo Box */
+    .demo-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem;
+      margin: 1rem 0 1.25rem;
+    }
+    .demo-title {
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 0.6rem;
+      color: var(--text);
+    }
+    .demo-form {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .demo-input {
+      flex: 1;
+      min-width: 220px;
+      padding: 0.55rem 0.8rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.9rem;
+    }
+    .demo-input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+    .demo-result {
+      margin-top: 0.75rem;
+      padding: 0.65rem 0.85rem;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .demo-result.success {
+      display: flex;
+      background: rgba(34, 197, 94, 0.1);
+      border: 1px solid var(--green);
+      color: var(--text);
+    }
+    .demo-result.error {
+      display: flex;
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid var(--red);
+      color: var(--text);
+    }
+    .demo-result a { color: var(--accent); font-weight: 600; word-break: break-all; }
+    .copy-btn {
+      padding: 0.3rem 0.65rem;
+      font-size: 0.8rem;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .copy-btn:hover { border-color: var(--accent); }
+
     .card-footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--border); }
     .card-links a { color: var(--accent); text-decoration: none; font-size: 0.9rem; margin-right: 1rem; font-weight: 500; }
     .card-links a:hover { text-decoration: underline; }
@@ -122,8 +233,8 @@
       </div>
       <h1>Halo, saya Dody.</h1>
       <p class="bio">
-        Lulusan S1 IT yang fokus membangun REST API yang rapi, aman, dan mudah dikelola.
-        Halaman ini adalah pusat dokumentasi dan demo langsung dari proyek-proyek backend yang saya kerjakan.
+        Saya membangun sistem di balik layar (API & database) yang memastikan aplikasi berjalan cepat, aman, dan rapi.
+        Di halaman ini, Anda dapat melihat cara kerja proyek yang saya buat serta mencobanya langsung.
       </p>
       <div class="links">
         <a href="mailto:dodynainggolan353@gmail.com" class="btn btn-primary">Hubungi via Email</a>
@@ -134,64 +245,94 @@
     </header>
 
     <section>
-      <h2>Tech Stack</h2>
-      <div class="tags">
-        <span class="tag">Python</span>
-        <span class="tag">FastAPI</span>
-        <span class="tag">JavaScript</span>
-        <span class="tag">SQL</span>
-        <span class="tag">PostgreSQL</span>
-        <span class="tag">SQLite</span>
-        <span class="tag">SQLAlchemy</span>
-        <span class="tag">Docker</span>
-        <span class="tag">Git & GitHub</span>
-        <span class="tag">Redis</span>
-      </div>
-    </section>
-
-    <section>
-      <h2>Mini Proyek</h2>
+      <h2>Proyek Unggulan</h2>
       <div class="grid">
         <!-- Proyek 1: E-Commerce API -->
         <article class="card">
           <div class="card-header">
             <h3>E-Commerce REST API</h3>
-            <span class="status" data-health-url="https://ecommerce-api-nine-sooty.vercel.app/health">
+            <span class="status" data-health-url="https://ecommerce-api-nine-sooty.vercel.app/health" title="Mengecek apakah server backend sedang aktif dan siap digunakan.">
               <span class="dot"></span>
               <span class="status-text">Mengecek server...</span>
             </span>
           </div>
           <p>
-            Backend API untuk manajemen produk, autentikasi berbasis token, dan transaksi e-commerce.
-            Dilengkapi dokumentasi interaktif Swagger/OpenAPI dan validasi skema data.
+            Mesin utama di balik toko online untuk mengelola daftar produk, keamanan akun pengguna (login), dan pencatatan pesanan agar setiap transaksi tetap akurat dan terlindungi.
           </p>
+          <div class="steps">
+            <div class="step">
+              <span class="step-num">Langkah 1</span>
+              <span class="step-desc">Daftar & login aman dengan token</span>
+            </div>
+            <div class="step">
+              <span class="step-num">Langkah 2</span>
+              <span class="step-desc">Kelola katalog & stok produk</span>
+            </div>
+            <div class="step">
+              <span class="step-num">Langkah 3</span>
+              <span class="step-desc">Proses pesanan tercatat rapi</span>
+            </div>
+          </div>
           <div class="tags">
             <span class="tag">Python</span>
             <span class="tag">FastAPI</span>
+            <span class="tag">PostgreSQL</span>
             <span class="tag">SQLAlchemy</span>
+            <span class="tag">JWT Auth</span>
+            <span class="tag">Alembic</span>
+            <span class="tag">Pytest</span>
           </div>
           <div class="card-footer">
             <div class="card-links">
-              <a href="https://github.com/dodyNainggolan/ecommerce-api" target="_blank" rel="noopener noreferrer">GitHub Repo &rarr;</a>
-              <a href="https://ecommerce-api-nine-sooty.vercel.app/docs" target="_blank" rel="noopener noreferrer">Live Swagger Docs &rarr;</a>
+              <a href="https://github.com/dodyNainggolan/ecommerce-api" target="_blank" rel="noopener noreferrer">Kode Sumber (GitHub) &rarr;</a>
+              <a href="https://ecommerce-api-nine-sooty.vercel.app/docs" target="_blank" rel="noopener noreferrer">Dokumentasi Teknis (Swagger) &rarr;</a>
             </div>
           </div>
         </article>
 
-        <!-- Proyek 2: Shortener API-->
+        <!-- Proyek 2: Shortener API -->
         <article class="card">
           <div class="card-header">
             <h3>URL Shortener & Click Analytics API</h3>
-            <span class="status" data-health-url="https://url-shortener-api-bay.vercel.app/health">
+            <span class="status" data-health-url="https://url-shortener-api-bay.vercel.app/health" title="Mengecek apakah server pemendek tautan dan database sedang aktif.">
               <span class="dot"></span>
               <span class="status-text">Mengecek server...</span>
             </span>
           </div>
           <p>
-            API pemendek tautan berkinerja tinggi dengan algoritma Base62, pola
-            <em>cache-aside</em> menggunakan Upstash Redis, <em>IP-based rate limiting</em>,
-            serta pencatatan analitik klik secara <em>non-blocking</em>.
+            Layanan pemendek tautan (seperti Bitly) yang cepat, aman dari penyalahgunaan spam, dan otomatis mencatat statistik berapa kali tautan tersebut diklik.
           </p>
+          <div class="steps">
+            <div class="step">
+              <span class="step-num">Langkah 1</span>
+              <span class="step-desc">Tempel link panjang Anda</span>
+            </div>
+            <div class="step">
+              <span class="step-num">Langkah 2</span>
+              <span class="step-desc">Dapatkan link pendek instan</span>
+            </div>
+            <div class="step">
+              <span class="step-num">Langkah 3</span>
+              <span class="step-desc">Jumlah klik tercatat otomatis</span>
+            </div>
+          </div>
+
+          <!-- Live Demo Box -->
+          <div class="demo-box">
+            <div class="demo-title">Coba Langsung (Live Demo)</div>
+            <form id="shorten-form" class="demo-form">
+              <input
+                type="url"
+                id="long-url"
+                class="demo-input"
+                placeholder="https://contoh-link-panjang.com/artikel/..."
+                required
+              />
+              <button type="submit" id="shorten-btn" class="btn btn-primary">Pendekkan Link</button>
+            </form>
+            <div id="demo-result" class="demo-result"></div>
+          </div>
+
           <div class="tags">
             <span class="tag">Python</span>
             <span class="tag">FastAPI</span>
@@ -199,16 +340,52 @@
             <span class="tag">Redis</span>
             <span class="tag">SQLAlchemy</span>
             <span class="tag">Alembic</span>
+            <span class="tag">Pytest</span>
           </div>
           <div class="card-footer">
             <div class="card-links">
-              <a href="https://github.com/dodyNainggolan/url-shortener-api" target="_blank" rel="noopener">GitHub Repo &rarr;</a>
-              <a href="https://url-shortener-api-bay.vercel.app/docs" target="_blank" rel="noopener">Live Swagger Docs &rarr;</a>
+              <a href="https://github.com/dodyNainggolan/url-shortener-api" target="_blank" rel="noopener noreferrer">Kode Sumber (GitHub) &rarr;</a>
+              <a href="https://url-shortener-api-bay.vercel.app/docs" target="_blank" rel="noopener noreferrer">Dokumentasi Teknis (Swagger) &rarr;</a>
             </div>
           </div>
         </article>
       </div>
     </section>
+
+    <section>
+      <h2>Tech Stack</h2>
+      <div class="stack-group">
+        <div class="stack-label">Bahasa Pemrograman</div>
+        <div class="tags">
+          <span class="tag">Python</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">SQL</span>
+        </div>
+      </div>
+      <div class="stack-group">
+        <div class="stack-label">Backend & Database</div>
+        <div class="tags">
+          <span class="tag">FastAPI</span>
+          <span class="tag">PostgreSQL</span>
+          <span class="tag">Redis</span>
+          <span class="tag">SQLAlchemy</span>
+          <span class="tag">Alembic</span>
+          <span class="tag">SQLite</span>
+        </div>
+      </div>
+      <div class="stack-group">
+        <div class="stack-label">Tools & Pengujian</div>
+        <div class="tags">
+          <span class="tag">Docker</span>
+          <span class="tag">Pytest</span>
+          <span class="tag">Git & GitHub</span>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>&copy; 2026 Dody Nainggolan. Dibangun dengan HTML, CSS, & JavaScript statis di Cloudflare Pages.</p>
+    </footer>
   </div>
 
   <script>
@@ -246,9 +423,11 @@
             dot.classList.remove('sleeping');
             dot.classList.add('online');
             text.textContent = 'API Online';
+            el.setAttribute('title', 'Server aktif dan merespons normal. Siap untuk diuji.');
           } else {
             dot.classList.add('sleeping');
             text.textContent = 'Server Merespons (' + res.status + ')';
+            el.setAttribute('title', 'Server merespons dengan status HTTP ' + res.status + '.');
           }
         } catch {
           if (attempt < 2) {
@@ -256,11 +435,61 @@
           } else {
             dot.classList.add('sleeping');
             text.textContent = 'Free Tier (Sleep / Cold Start)';
+            el.setAttribute('title', 'Server menggunakan layanan gratis dan sedang dalam mode tidur. Coba buka kembali dalam beberapa detik.');
           }
         }
       };
 
       checkHealth();
+    });
+
+    // Live Demo URL Shortener
+    const shortenForm = document.getElementById('shorten-form');
+    const longUrlInput = document.getElementById('long-url');
+    const shortenBtn = document.getElementById('shorten-btn');
+    const demoResult = document.getElementById('demo-result');
+
+    shortenForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const targetUrl = longUrlInput.value.trim();
+      if (!targetUrl) return;
+
+      shortenBtn.disabled = true;
+      shortenBtn.textContent = 'Memproses...';
+      demoResult.className = 'demo-result';
+      demoResult.innerHTML = '';
+
+      try {
+        const res = await fetch('https://url-shortener-api-bay.vercel.app/shorten', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ url: targetUrl })
+        });
+
+        const data = await res.json();
+
+        if (res.ok && data.short_url) {
+          demoResult.className = 'demo-result success';
+          demoResult.innerHTML = `
+            <span>Hasil: <a href="${data.short_url}" target="_blank" rel="noopener noreferrer">${data.short_url}</a></span>
+            <button type="button" class="copy-btn" id="copy-short-url">Salin Link</button>
+          `;
+          document.getElementById('copy-short-url').addEventListener('click', (ev) => {
+            navigator.clipboard.writeText(data.short_url);
+            ev.target.textContent = 'Tersalin!';
+            setTimeout(() => { ev.target.textContent = 'Salin Link'; }, 2000);
+          });
+        } else {
+          demoResult.className = 'demo-result error';
+          demoResult.textContent = data.detail || 'Gagal memendekkan link. Pastikan URL diawali https://';
+        }
+      } catch {
+        demoResult.className = 'demo-result error';
+        demoResult.textContent = 'Tidak dapat terhubung ke server. Coba lagi beberapa saat.';
+      } finally {
+        shortenBtn.disabled = false;
+        shortenBtn.textContent = 'Pendekkan Link';
+      }
     });
   </script>
 </body>
