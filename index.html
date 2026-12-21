@@ -328,10 +328,20 @@
                 placeholder="https://contoh-link-panjang.com/artikel/..."
                 required
               />
+              <input
+                type="text"
+                id="custom-alias"
+                class="demo-input"
+                style="max-width: 200px;"
+                placeholder="Alias url yang dipendekkan"
+                pattern="^[a-zA-Z0-9_-]{3,20}$"
+                title="3–20 karakter: huruf, angka, strip (-), atau underscore (_)"
+              />
               <button type="submit" id="shorten-btn" class="btn btn-primary">Pendekkan Link</button>
             </form>
             <div id="demo-result" class="demo-result"></div>
           </div>
+
 
           <div class="tags">
             <span class="tag">Python</span>
@@ -446,12 +456,14 @@
     // Live Demo URL Shortener
     const shortenForm = document.getElementById('shorten-form');
     const longUrlInput = document.getElementById('long-url');
+    const customAliasInput = document.getElementById('custom-alias');
     const shortenBtn = document.getElementById('shorten-btn');
     const demoResult = document.getElementById('demo-result');
 
     shortenForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       const targetUrl = longUrlInput.value.trim();
+      const alias = customAliasInput.value.trim();
       if (!targetUrl) return;
 
       shortenBtn.disabled = true;
@@ -459,11 +471,16 @@
       demoResult.className = 'demo-result';
       demoResult.innerHTML = '';
 
+      const payload = { original_url: targetUrl };
+      if (alias) {
+        payload.custom_alias = alias;
+      }
+
       try {
         const res = await fetch('https://url-shortener-api-bay.vercel.app/shorten', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ url: targetUrl })
+          body: JSON.stringify(payload)
         });
 
         const data = await res.json();
@@ -480,8 +497,11 @@
             setTimeout(() => { ev.target.textContent = 'Salin Link'; }, 2000);
           });
         } else {
+          const errorMsg = typeof data.detail === 'string'
+            ? data.detail
+            : 'Gagal memendekkan link. Pastikan URL valid dan alias (jika diisi) 3–20 karakter tanpa spasi.';
           demoResult.className = 'demo-result error';
-          demoResult.textContent = data.detail || 'Gagal memendekkan link. Pastikan URL diawali https://';
+          demoResult.textContent = errorMsg;
         }
       } catch {
         demoResult.className = 'demo-result error';
@@ -491,6 +511,7 @@
         shortenBtn.textContent = 'Pendekkan Link';
       }
     });
+
   </script>
 </body>
 </html>
