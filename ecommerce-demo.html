@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Demo E-Commerce API | Dody</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-alt: #0f172a;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --btn-primary-text: #0f172a;
+      --green: #22c55e;
+      --yellow: #eab308;
+      --red: #ef4444;
+    }
+    [data-theme="light"] {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --btn-primary-text: #ffffff;
+      --green: #16a34a;
+      --yellow: #ca8a04;
+      --red: #dc2626;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 2rem 1.25rem;
+      transition: background-color 0.2s, color 0.2s;
+    }
+    .container { max-width: 900px; margin: 0 auto; }
+
+    /* Header */
+    header {
+      margin-bottom: 2rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+    .back-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+    .back-link:hover { text-decoration: underline; }
+    .theme-toggle {
+      cursor: pointer;
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+    .theme-toggle:hover { border-color: var(--accent); }
+    h1 { font-size: 1.9rem; margin-bottom: 0.4rem; }
+    .subtitle { color: var(--muted); font-size: 0.95rem; margin-bottom: 1rem; }
+    .meta-links { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; font-size: 0.88rem; }
+    .meta-links a { color: var(--accent); text-decoration: none; font-weight: 500; }
+    .meta-links a:hover { text-decoration: underline; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.55rem 1rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: var(--surface);
+      cursor: pointer;
+      transition: border-color 0.2s, opacity 0.2s;
+    }
+    .btn:hover { border-color: var(--accent); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--btn-primary-text);
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+    .btn-danger {
+      color: var(--red);
+      border-color: rgba(239, 68, 68, 0.4);
+      padding: 0.35rem 0.7rem;
+      font-size: 0.82rem;
+    }
+    .btn-danger:hover { border-color: var(--red); background: rgba(239, 68, 68, 0.1); }
+    .btn-sm { padding: 0.35rem 0.7rem; font-size: 0.82rem; }
+
+    /* Alerts */
+    .alert {
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      margin-bottom: 1.25rem;
+      display: none;
+    }
+    .alert.show { display: block; }
+    .alert.success { background: rgba(34, 197, 94, 0.12); border: 1px solid var(--green); }
+    .alert.error { background: rgba(239, 68, 68, 0.12); border: 1px solid var(--red); }
+
+    /* Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .card h2 { font-size: 1.15rem; margin-bottom: 1rem; }
+
+    /* Auth Box */
+    .auth-grid { max-width: 440px; margin: 1.5rem auto; }
+    .tabs { display: flex; gap: 0.5rem; margin-bottom: 1.25rem; }
+    .tab {
+      flex: 1;
+      padding: 0.55rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--muted);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab.active {
+      background: var(--accent);
+      color: var(--btn-primary-text);
+      border-color: var(--accent);
+    }
+    .form-group { margin-bottom: 1rem; }
+    label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 0.3rem; }
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="number"] {
+      width: 100%;
+      padding: 0.55rem 0.8rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+    input:focus { outline: none; border-color: var(--accent); }
+    .divider {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin: 1rem 0;
+      position: relative;
+    }
+
+    /* Dashboard */
+    .hidden { display: none !important; }
+    .user-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.9rem 1.25rem;
+      margin-bottom: 1.5rem;
+      font-size: 0.9rem;
+    }
+    .user-badge { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 500; }
+    .dot-online { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); }
+
+    /* Product Form */
+    .product-form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 0.9rem;
+      margin-bottom: 1rem;
+    }
+    .form-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+
+    /* Products Grid */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1rem;
+    }
+    .product-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.8rem;
+    }
+    .product-sku {
+      font-size: 0.75rem;
+      color: var(--accent);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .product-name { font-size: 1.05rem; font-weight: 600; margin: 0.2rem 0; }
+    .product-price { font-size: 1.1rem; font-weight: 700; color: var(--green); }
+    .product-stock { font-size: 0.85rem; color: var(--muted); }
+    .product-actions { display: flex; gap: 0.5rem; padding-top: 0.7rem; border-top: 1px solid var(--border); }
+    .empty-state { color: var(--muted); font-size: 0.92rem; text-align: center; padding: 2rem 1rem; }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding-top: 2rem;
+      margin-top: 2rem;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="header-top">
+        <a href="./index.html" class="back-link">&larr; Kembali ke Portfolio Hub</a>
+        <button id="theme-toggle" class="theme-toggle" type="button">☀️ Light Mode</button>
+      </div>
+      <h1>E-Commerce Mini-Store (Live Demo)</h1>
+      <p class="subtitle">
+        Antarmuka sederhana yang terhubung langsung ke REST API E-Commerce (FastAPI + PostgreSQL + JWT Auth).
+        Masuk untuk melihat katalog, menambah produk baru, mengubah stok/harga, atau menghapus produk.
+      </p>
+      <div class="meta-links">
+        <a href="https://ecommerce-api-nine-sooty.vercel.app/docs" target="_blank" rel="noopener noreferrer">Dokumentasi Teknis (Swagger) &rarr;</a>
+        <a href="https://github.com/dodyNainggolan/ecommerce-api" target="_blank" rel="noopener noreferrer">Kode Sumber (GitHub) &rarr;</a>
+      </div>
+    </header>
+
+    <div id="alert-box" class="alert" role="status"></div>
+
+    <!-- Auth Section -->
+    <section id="auth-section" class="auth-grid">
+      <div class="card">
+        <div class="tabs">
+          <button type="button" id="tab-login" class="tab active">Masuk (Login)</button>
+          <button type="button" id="tab-register" class="tab">Daftar Akun</button>
+        </div>
+
+        <form id="auth-form">
+          <div class="form-group">
+            <label for="auth-email">Email</label>
+            <input type="email" id="auth-email" placeholder="nama@email.com" required />
+          </div>
+          <div class="form-group">
+            <label for="auth-password">Password (min. 6 karakter)</label>
+            <input type="password" id="auth-password" minlength="6" placeholder="••••••••" required />
+          </div>
+          <button type="submit" id="auth-submit-btn" class="btn btn-primary" style="width: 100%;">
+            Masuk
+          </button>
+        </form>
+
+        <div class="divider">— atau coba instan tanpa daftar manual —</div>
+        <button type="button" id="demo-login-btn" class="btn" style="width: 100%;">
+          🚀 Masuk sebagai Akun Demo
+        </button>
+      </div>
+    </section>
+
+    <!-- Dashboard Section -->
+    <section id="dashboard-section" class="hidden">
+      <div class="user-bar">
+        <div class="user-badge">
+          <span class="dot-online"></span>
+          <span>Login sebagai: <strong id="current-user-email">-</strong></span>
+        </div>
+        <div style="display: flex; gap: 0.5rem;">
+          <button type="button" id="refresh-btn" class="btn btn-sm">🔄 Muat Ulang</button>
+          <button type="button" id="logout-btn" class="btn btn-sm btn-danger">Keluar</button>
+        </div>
+      </div>
+
+      <!-- Form Tambah / Edit Produk -->
+      <div class="card">
+        <h2 id="form-title">Tambah Produk Baru</h2>
+        <form id="product-form">
+          <input type="hidden" id="edit-product-id" />
+          <div class="product-form-grid">
+            <div class="form-group">
+              <label for="prod-sku">Kode SKU</label>
+              <input type="text" id="prod-sku" placeholder="cth: SKU-001" required />
+            </div>
+            <div class="form-group">
+              <label for="prod-name">Nama Produk</label>
+              <input type="text" id="prod-name" placeholder="cth: Mechanical Keyboard" required />
+            </div>
+            <div class="form-group">
+              <label for="prod-price">Harga (Rp)</label>
+              <input type="number" id="prod-price" min="1" step="any" placeholder="cth: 450000" required />
+            </div>
+            <div class="form-group">
+              <label for="prod-stock">Stok</label>
+              <input type="number" id="prod-stock" min="0" step="1" placeholder="cth: 15" required />
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" id="product-submit-btn" class="btn btn-primary">Simpan Produk</button>
+            <button type="button" id="cancel-edit-btn" class="btn hidden">Batal Edit</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Katalog Produk -->
+      <div class="card">
+        <h2>Katalog Produk (<span id="product-count">0</span>)</h2>
+        <div id="products-container" class="products-grid"></div>
+      </div>
+    </section>
+
+    <footer>
+      <p>&copy; 2026 Dody Nainggolan. Demo interaktif ini memanggil API produksi secara langsung.</p>
+    </footer>
+  </div>
+
+  <script>
+    const API_BASE = 'https://ecommerce-api-nine-sooty.vercel.app';
+    const DEMO_EMAIL = 'demo@dodynainggolan.pages.dev';
+    const DEMO_PASSWORD = 'DemoUser123!';
+
+    // Theme Sync
+    const rootEl = document.documentElement;
+    const toggleBtn = document.getElementById('theme-toggle');
+    const applyTheme = (theme) => {
+      rootEl.setAttribute('data-theme', theme);
+      toggleBtn.textContent = theme === 'dark' ? '☀️ Light Mode' : '🌙 Dark Mode';
+      localStorage.setItem('theme', theme);
+    };
+    applyTheme(localStorage.getItem('theme') || 'dark');
+    toggleBtn.addEventListener('click', () => {
+      applyTheme(rootEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    });
+
+    // Elements
+    const alertBox = document.getElementById('alert-box');
+    const authSection = document.getElementById('auth-section');
+    const dashboardSection = document.getElementById('dashboard-section');
+    const tabLogin = document.getElementById('tab-login');
+    const tabRegister = document.getElementById('tab-register');
+    const authForm = document.getElementById('auth-form');
+    const authEmail = document.getElementById('auth-email');
+    const authPassword = document.getElementById('auth-password');
+    const authSubmitBtn = document.getElementById('auth-submit-btn');
+    const demoLoginBtn = document.getElementById('demo-login-btn');
+    const currentUserEmail = document.getElementById('current-user-email');
+    const logoutBtn = document.getElementById('logout-btn');
+    const refreshBtn = document.getElementById('refresh-btn');
+
+    const productForm = document.getElementById('product-form');
+    const formTitle = document.getElementById('form-title');
+    const editProductId = document.getElementById('edit-product-id');
+    const prodSku = document.getElementById('prod-sku');
+    const prodName = document.getElementById('prod-name');
+    const prodPrice = document.getElementById('prod-price');
+    const prodStock = document.getElementById('prod-stock');
+    const productSubmitBtn = document.getElementById('product-submit-btn');
+    const cancelEditBtn = document.getElementById('cancel-edit-btn');
+    const productsContainer = document.getElementById('products-container');
+    const productCount = document.getElementById('product-count');
+
+    let authMode = 'login';
+    let token = localStorage.getItem('ecom_token') || '';
+    let userEmail = localStorage.getItem('ecom_email') || '';
+
+    const showAlert = (message, type = 'success') => {
+      alertBox.textContent = message;
+      alertBox.className = `alert show ${type}`;
+      setTimeout(() => { alertBox.className = 'alert'; }, 4500);
+    };
+
+    const formatRupiah = (num) => {
+      return new Intl.NumberFormat('id-ID', {
+        style: 'currency',
+        currency: 'IDR',
+        minimumFractionDigits: 0
+      }).format(num);
+    };
+
+    const setAuthMode = (mode) => {
+      authMode = mode;
+      tabLogin.classList.toggle('active', mode === 'login');
+      tabRegister.classList.toggle('active', mode === 'register');
+      authSubmitBtn.textContent = mode === 'login' ? 'Masuk' : 'Daftar Akun';
+    };
+
+    tabLogin.addEventListener('click', () => setAuthMode('login'));
+    tabRegister.addEventListener('click', () => setAuthMode('register'));
+
+    const updateView = () => {
+      if (token) {
+        authSection.classList.add('hidden');
+        dashboardSection.classList.remove('hidden');
+        currentUserEmail.textContent = userEmail || 'Pengguna Terautentikasi';
+        loadProducts();
+      } else {
+        authSection.classList.remove('hidden');
+        dashboardSection.classList.add('hidden');
+      }
+    };
+
+    const loginRequest = async (email, password) => {
+      const formBody = new URLSearchParams();
+      formBody.append('username', email);
+      formBody.append('password', password);
+
+      const res = await fetch(`${API_BASE}/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: formBody.toString()
+      });
+
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.access_token) {
+        throw new Error(data.detail || 'Email atau password salah.');
+      }
+
+      token = data.access_token;
+      userEmail = email;
+      localStorage.setItem('ecom_token', token);
+      localStorage.setItem('ecom_email', userEmail);
+    };
+
+    const registerRequest = async (email, password) => {
+      const res = await fetch(`${API_BASE}/register`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password })
+      });
+
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(data.detail || 'Gagal mendaftarkan akun.');
+      }
+      return data;
+    };
+
+    authForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = authEmail.value.trim();
+      const password = authPassword.value;
+      authSubmitBtn.disabled = true;
+      authSubmitBtn.textContent = 'Memproses...';
+
+      try {
+        if (authMode === 'register') {
+          await registerRequest(email, password);
+          await loginRequest(email, password);
+          showAlert('Akun berhasil dibuat dan langsung masuk!');
+        } else {
+          await loginRequest(email, password);
+          showAlert('Berhasil masuk ke Mini-Store.');
+        }
+        authForm.reset();
+        updateView();
+      } catch (err) {
+        showAlert(err.message, 'error');
+      } finally {
+        authSubmitBtn.disabled = false;
+        authSubmitBtn.textContent = authMode === 'login' ? 'Masuk' : 'Daftar Akun';
+      }
+    });
+
+    // Akun Demo 1-Klik
+    demoLoginBtn.addEventListener('click', async () => {
+      demoLoginBtn.disabled = true;
+      demoLoginBtn.textContent = 'Menyiapkan akun demo...';
+      try {
+        await loginRequest(DEMO_EMAIL, DEMO_PASSWORD);
+        showAlert('Berhasil masuk menggunakan Akun Demo!');
+        updateView();
+      } catch {
+        try {
+          await registerRequest(DEMO_EMAIL, DEMO_PASSWORD);
+          await loginRequest(DEMO_EMAIL, DEMO_PASSWORD);
+          showAlert('Akun Demo berhasil dibuat dan langsung masuk!');
+          updateView();
+        } catch (err) {
+          showAlert('Gagal masuk ke Akun Demo: ' + err.message, 'error');
+        }
+      } finally {
+        demoLoginBtn.disabled = false;
+        demoLoginBtn.textContent = '🚀 Masuk sebagai Akun Demo';
+      }
+    });
+
+    logoutBtn.addEventListener('click', () => {
+      token = '';
+      userEmail = '';
+      localStorage.removeItem('ecom_token');
+      localStorage.removeItem('ecom_email');
+      resetProductForm();
+      updateView();
+      showAlert('Anda telah keluar.');
+    });
+
+    const loadProducts = async () => {
+      productsContainer.innerHTML = '<div class="empty-state">Memuat katalog produk...</div>';
+      try {
+        const res = await fetch(`${API_BASE}/products`, {
+          headers: { 'Authorization': `Bearer ${token}` }
+        });
+        if (res.status === 401) {
+          logoutBtn.click();
+          showAlert('Sesi berakhir, silakan masuk kembali.', 'error');
+          return;
+        }
+        const products = await res.json();
+        productCount.textContent = products.length;
+
+        if (!products.length) {
+          productsContainer.innerHTML = '<div class="empty-state">Belum ada produk. Tambahkan produk pertama Anda di form atas!</div>';
+          return;
+        }
+
+        productsContainer.innerHTML = '';
+        products.forEach((p) => {
+          const card = document.createElement('div');
+          card.className = 'product-card';
+          card.innerHTML = `
+            <div>
+              <div class="product-sku">${escapeHtml(p.sku)}</div>
+              <div class="product-name">${escapeHtml(p.name)}</div>
+              <div class="product-price">${formatRupiah(p.price)}</div>
+              <div class="product-stock">Stok tersedia: <strong>${p.stock}</strong> unit</div>
+            </div>
+            <div class="product-actions">
+              <button type="button" class="btn btn-sm" data-edit="${p.id}">Edit</button>
+              <button type="button" class="btn btn-danger" data-delete="${p.id}">Hapus</button>
+            </div>
+          `;
+
+          card.querySelector('[data-edit]').addEventListener('click', () => startEdit(p));
+          card.querySelector('[data-delete]').addEventListener('click', () => deleteProduct(p.id, p.name));
+          productsContainer.appendChild(card);
+        });
+      } catch {
+        productsContainer.innerHTML = '<div class="empty-state">Gagal memuat produk dari server.</div>';
+      }
+    };
+
+    const escapeHtml = (str) => {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    };
+
+    const startEdit = (product) => {
+      editProductId.value = product.id;
+      prodSku.value = product.sku;
+      prodName.value = product.name;
+      prodPrice.value = product.price;
+      prodStock.value = product.stock;
+      formTitle.textContent = `Edit Produk: ${product.name}`;
+      productSubmitBtn.textContent = 'Perbarui Produk';
+      cancelEditBtn.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    const resetProductForm = () => {
+      editProductId.value = '';
+      productForm.reset();
+      formTitle.textContent = 'Tambah Produk Baru';
+      productSubmitBtn.textContent = 'Simpan Produk';
+      cancelEditBtn.classList.add('hidden');
+    };
+
+    cancelEditBtn.addEventListener('click', resetProductForm);
+    refreshBtn.addEventListener('click', loadProducts);
+
+    productForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const id = editProductId.value;
+      const payload = {
+        sku: prodSku.value.trim(),
+        name: prodName.value.trim(),
+        price: Number(prodPrice.value),
+        stock: parseInt(prodStock.value, 10)
+      };
+
+      productSubmitBtn.disabled = true;
+      productSubmitBtn.textContent = 'Menyimpan...';
+
+      try {
+        const url = id ? `${API_BASE}/products/${id}` : `${API_BASE}/products`;
+        const method = id ? 'PUT' : 'POST';
+        const res = await fetch(url, {
+          method,
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`
+          },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          throw new Error(data.detail || 'Gagal menyimpan produk.');
+        }
+        showAlert(id ? 'Produk berhasil diperbarui!' : 'Produk baru berhasil ditambahkan!');
+        resetProductForm();
+        loadProducts();
+      } catch (err) {
+        showAlert(err.message, 'error');
+      } finally {
+        productSubmitBtn.disabled = false;
+        productSubmitBtn.textContent = editProductId.value ? 'Perbarui Produk' : 'Simpan Produk';
+      }
+    });
+
+    const deleteProduct = async (id, name) => {
+      if (!confirm(`Yakin ingin menghapus "${name}"?`)) return;
+      try {
+        const res = await fetch(`${API_BASE}/products/${id}`, {
+          method: 'DELETE',
+          headers: { 'Authorization': `Bearer ${token}` }
+        });
+        if (!res.ok) {
+          throw new Error('Gagal menghapus produk.');
+        }
+        showAlert(`Produk "${name}" berhasil dihapus.`);
+        loadProducts();
+      } catch (err) {
+        showAlert(err.message, 'error');
+      }
+    };
+
+    updateView();
+  </script>
+</body>
+</html>
