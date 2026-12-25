@@ -21,5 +21,3 @@ Static portfolio hub showcasing my backend engineering projects, live interactiv
   - Visitor-friendly 3-step explanations for non-technical readers alongside technical documentation links.
 
 ---
-
-## Repository Structure
