@@ -23,11 +23,3 @@ Static portfolio hub showcasing my backend engineering projects, live interactiv
 ---
 
 ## Repository Structure
-
-```text
-.
-├── index.html            # Main portfolio hub & URL Shortener live demo
-├── ecommerce-demo.html   # Interactive Mini-Store connected to E-Commerce API
-├── cv-dody.pdf           # Resume / CV (PDF)
-└── .gitignore
-```
